@@ -2,9 +2,24 @@
 
 Apple Silicon Mac에서 `Qwen/Qwen3-ASR-1.7B`를 MLX/Metal로 실행하는 정확도 우선 한국어 실시간 자막 프로젝트입니다. Silero VAD가 실제 발화만 ASR에 전달하고, 화면은 번호 없는 Partial/Final 이중 버퍼로 표시합니다. 종료 후에는 전체 문맥 재전사와 선택적 pyannote 화자 분리를 수행합니다.
 
-## 빠른 시작
+---
 
-요구 사항은 Apple Silicon Mac, macOS 13 이상, `uv`, `ffmpeg`입니다.
+## 📦 초간단 실행 (DMG 앱 배포판)
+
+개발 환경 설정 없이 손쉽게 설치하여 앱을 사용하려면 빌드된 DMG 패키지를 사용하세요.
+
+1. **설치 방법**: `dist/Qwen-Caption-arm64.dmg` 파일을 더블클릭하여 연 후, `Qwen Caption.app`을 `Applications(응용 프로그램)` 폴더로 끌어다 놓아 설치합니다.
+2. **최초 실행**: macOS 보안 정책으로 인해 실행이 차단될 수 있습니다. 이 경우 응용 프로그램 폴더에서 앱을 **우클릭(또는 Control+클릭) 후 `열기`**를 선택하거나, `시스템 설정 → 개인정보 보호 및 보안`에서 차단된 앱의 **`확인 없이 열기`**를 클릭해 실행하세요.
+3. **사용 설명서**: 상세한 사용 방법과 문제 해결 팁은 함께 제공되는 `dist/Qwen_Caption_User_Manual.pdf` 사용자 매뉴얼 파일에서 확인하실 수 있습니다.
+
+> [!NOTE]
+> 배포 앱은 macOS 15 이상을 대상으로 하며, 모델 가중치는 앱 최초 실행 시 자동으로 다운로드(약 3.4GB)됩니다. 직접 앱을 패키징하는 방법은 [`packaging/README.md`](packaging/README.md)를 참고하세요.
+
+---
+
+## 🛠️ 개발 환경 구축 및 빠른 시작
+
+직접 소스 코드를 실행하거나 개발 환경을 구성하려면 아래 단계를 따르세요. 요구 사항은 Apple Silicon Mac, macOS 13 이상, `uv`, `ffmpeg`입니다.
 
 ```bash
 cd qwen3-asr-mac-caption
@@ -14,7 +29,7 @@ uv run qwen-caption
 
 첫 실행은 Hugging Face에서 약 3.4GB의 1.7B 가중치를 내려받습니다. macOS가 요청하면 터미널/실행 앱에 마이크 권한을 허용하세요. 종료는 `Ctrl+C`입니다. 전체 원문은 `transcripts/*.txt`, 문장별 결과와 실행 정보는 `transcripts/*.json`에 저장됩니다.
 
-## 화면 자막 GUI
+## 화면 자막 GUI (소스 실행)
 
 명령어 없이 사용하려면 Finder에서 `Qwen Caption.command`를 더블클릭하세요. 처음 한 번 macOS가 실행을 막으면 파일을 우클릭한 뒤 `열기`를 선택하면 됩니다. 또는 터미널에서 아래처럼 실행할 수 있습니다.
 
@@ -30,8 +45,6 @@ GUI는 두 개의 창으로 구성됩니다.
 - **사전 탭**: 여러 UTF-8 `.txt` 단어 사전을 등록해 동시에 적용합니다.
 - **화면 테마**: `검정 배경 + 노란 글씨`, `투명 배경 + 검정 글씨`
 - 설정은 macOS의 `~/Library/Application Support/Qwen Caption/settings.json`에 자동 저장됩니다.
-
-다른 Apple Silicon Mac에 전달할 `.app`과 `.dmg` 빌드 방법은 [`packaging/README.md`](packaging/README.md)를 참고하세요. 배포 앱은 macOS 15 이상을 대상으로 하며 모델은 첫 실행 때 자동 다운로드합니다.
 
 마이크를 고르거나 30초만 테스트하려면:
 
