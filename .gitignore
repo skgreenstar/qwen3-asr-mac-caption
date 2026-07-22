@@ -1,0 +1,13 @@
+.DS_Store
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.build/
+*.py[cod]
+models/
+transcripts/
+build/
+dist/
+beta_test_outputs/
+.python-version
