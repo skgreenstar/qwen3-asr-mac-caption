@@ -70,7 +70,7 @@ collection = COLLECT(
 app = BUNDLE(
     collection,
     name="Qwen Caption.app",
-    bundle_identifier="com.greenstar.qwencaption",
+    bundle_identifier="com.skgreenstar.qwencaption",
     info_plist={
         "CFBundleDisplayName": "Qwen Caption",
         "CFBundleShortVersionString": "0.1.0",
